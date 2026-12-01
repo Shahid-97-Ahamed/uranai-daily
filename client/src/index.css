@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* daisyUI with our own "uranai" theme (replaces the built-in valentine theme). */
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "uranai";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #fdf2f7;
+  --color-base-300: #fbcfe8;
+  --color-base-content: #3f1d2e;
+  /* #BE185D for buttons: white text 6.0:1 (#DB2777 is only 4.6:1, too close to the AA limit for small labels). */
+  --color-primary: #be185d;
+  --color-primary-content: #ffffff;
+  --color-secondary: #db2777;
+  --color-secondary-content: #ffffff;
+  --color-accent: #9d174d;
+  --color-accent-content: #ffffff;
+  --color-neutral: #3f1d2e;
+  --color-neutral-content: #ffffff;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+  --radius-selector: 2rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Design tokens (used as Tailwind classes: text-heading, bg-mist, font-display, ...) */
+@theme {
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "BIZ UDPGothic",
+    "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  --font-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+
+  --color-mist: #fdf2f7; /* page background */
+  --color-blush: #fbcfe8; /* borders, soft fills */
+  --color-beni: #db2777; /* brand pink: symbols, large display text */
+  --color-beni-deep: #9d174d; /* hover, strong accents */
+  --color-heading: #831843; /* headings */
+  --color-ink: #3f1d2e; /* body text */
+  --color-ink-muted: #85566d; /* secondary text (5.9:1 on white) */
+}
+
+@layer base {
+  html {
+    background-color: var(--color-mist);
+  }
+  body {
+    color: var(--color-ink);
+    font-feature-settings: "palt";
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--color-beni);
+    outline-offset: 2px;
+  }
+}
+
+/* The omikuji slip is written vertically, like a real paper fortune. */
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A drawn slip rises out of the box once. */
+  .slip-reveal {
+    animation: slip-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* The box shakes while the request is running. */
+  .box-shake {
+    animation: box-shake 380ms ease-in-out infinite;
+  }
+}
+
+@keyframes slip-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes box-shake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
